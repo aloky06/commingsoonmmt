@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Make My Travels | Coming Soon</title>
+
+    <!-- SEO META -->
+    <meta name="description" content="Make My Travel – Book hotels, cabs, tours & holiday packages. Launching soon.">
+    <meta name="keywords" content="travel booking, cab booking, hotel booking, holiday packages, Make My Travel">
+    <meta name="author" content="Make My Travel">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Make My Travel | Coming Soon">
+    <meta property="og:description" content="Your journey is about to begin.">
+    <meta property="og:type" content="website">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Poppins, sans-serif; }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg,#5b2cff,#8f5bff);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .logo img {
+            width: 320px;
+            margin-bottom: 25px;
+        }
+
+        h1 { font-size: 42px; letter-spacing: 3px; }
+        p { font-size: 18px; margin: 10px 0 35px; }
+
+        .countdown {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .time-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            border-radius: 14px;
+            min-width: 110px;
+        }
+
+        .time-box h2 { font-size: 36px; }
+        .time-box span { font-size: 13px; text-transform: uppercase; }
+
+        footer {
+            margin-top: 35px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Floating Buttons */
+        .float {
+            position: fixed;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            bottom: 20px;
+            z-index: 10;
+        }
+
+        .float a {
+            padding: 14px 16px;
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .whatsapp { background:#25d366; }
+        .call { background:#007bff; }
+        .email { background:#ff5722; }
+
+        @media(max-width:600px){
+            h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+    <div>
+        <div class="logo">
+            <img src="MMTLOGO.png">
+        </div>
+
+        <h1 class="animate">COMING SOON</h1>
+        <p class="animate">Your journey is about to begin ✈️</p>
+
+        <div class="countdown">
+            <div class="time-box animate"><h2 id="days">00</h2><span>Days</span></div>
+            <div class="time-box animate"><h2 id="hours">00</h2><span>Hours</span></div>
+            <div class="time-box animate"><h2 id="minutes">00</h2><span>Minutes</span></div>
+            <div class="time-box animate"><h2 id="seconds">00</h2><span>Seconds</span></div>
+        </div>
+
+        <footer class="animate">© 2026 Make My Travels</footer>
+    </div>
+</div>
+
+<!-- Floating Buttons -->
+<div class="float">
+    <a class="whatsapp" href="https://wa.me/919136397629" target="_blank">💬 WhatsApp</a>
+    <a class="call" href="tel:9136397629">📞 Call</a>
+    <a class="email" href="mailto:info@makemytravels.co.in">✉ Email</a>
+</div>
+
+<script>
+/* ========= COUNTDOWN (FIXED DATE) ========= */
+const launchDate = new Date(2026,0,31,12,0,0).getTime();
+const redirectURL = "https://makemytravels.co.in"; // LIVE SITE
+
+const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const diff = launchDate - now;
+
+    if(diff <= 0){
+        clearInterval(timer);
+        window.location.href = redirectURL;
+        return;
+    }
+
+    days.innerText = Math.floor(diff/(1000*60*60*24));
+    hours.innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    minutes.innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+    seconds.innerText = Math.floor((diff%(1000*60))/1000);
+},1000);
+
+/* ========= GSAP ========= */
+gsap.from(".logo img",{y:-80,opacity:0,duration:1.2,ease:"bounce"});
+gsap.from(".animate",{opacity:0,y:40,stagger:0.2,duration:1,delay:0.4});
+
+/* ========= PARTICLES ========= */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for(let i=0;i<80;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+1,
+        dx:(Math.random()-0.5),
+        dy:(Math.random()-0.5)
+    });
+}
+
+function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="rgba(255,255,255,0.6)";
+    particles.forEach(p=>{
+        p.x+=p.dx; p.y+=p.dy;
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+
+</body>
+</html>
